@@ -3,28 +3,28 @@
 class Ztcl < Formula
   desc "Experimental sandboxed Tcl interpreter written in Zig"
   homepage "https://github.com/beetlebugorg/ztcl"
-  version "1.0.0-beta.6"
+  version "1.0.0-beta.7"
   license "BSD-2-Clause"
 
   on_macos do
     on_arm do
-      url "https://github.com/beetlebugorg/ztcl/releases/download/v1.0.0-beta.6/ztcl-1.0.0-beta.6-aarch64-macos.tar.gz"
-      sha256 "38e69ead2a10dee957c5f129b0b390a24e3eda9598e2542a1f61ef142b8377b4"
+      url "https://github.com/beetlebugorg/ztcl/releases/download/v1.0.0-beta.7/ztcl-1.0.0-beta.7-aarch64-macos.tar.gz"
+      sha256 "0a01446a2948fe9e6320bb80fd2a02e7380c6a5a3a074e41c271c11d66cbf876"
     end
     on_intel do
-      url "https://github.com/beetlebugorg/ztcl/releases/download/v1.0.0-beta.6/ztcl-1.0.0-beta.6-x86_64-macos.tar.gz"
-      sha256 "4223e334a9a97c9838ceb8e0e8c277589aa063b8aa2b14d3811daca63e74737e"
+      url "https://github.com/beetlebugorg/ztcl/releases/download/v1.0.0-beta.7/ztcl-1.0.0-beta.7-x86_64-macos.tar.gz"
+      sha256 "517496ee8b1402163fcb137b85e3fa778638ba95d5fe4d7fb636ab67b08720a2"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/beetlebugorg/ztcl/releases/download/v1.0.0-beta.6/ztcl-1.0.0-beta.6-aarch64-linux-musl.tar.gz"
-      sha256 "6c6960b1f50082e683cd992fd9e8ff808ff80ef55c6bd6d4e133a32d96cac8f5"
+      url "https://github.com/beetlebugorg/ztcl/releases/download/v1.0.0-beta.7/ztcl-1.0.0-beta.7-aarch64-linux-musl.tar.gz"
+      sha256 "e882e76a952334e4526c1ea3a5a1c9585145ca324204c57d9506de0233278a4c"
     end
     on_intel do
-      url "https://github.com/beetlebugorg/ztcl/releases/download/v1.0.0-beta.6/ztcl-1.0.0-beta.6-x86_64-linux-musl.tar.gz"
-      sha256 "bad70dde667047677bbfac6c280dce54f0f278879583eadf4e2450f59f1c8deb"
+      url "https://github.com/beetlebugorg/ztcl/releases/download/v1.0.0-beta.7/ztcl-1.0.0-beta.7-x86_64-linux-musl.tar.gz"
+      sha256 "250c30835ee95a10c37ac0e689ac73c4ef05786dfd32281f9313c44e9ba2117d"
     end
   end
 
