@@ -3,33 +3,35 @@
 class Ztk < Formula
   desc "GUI toolkit AI can see: Tk rebuilt in Zig"
   homepage "https://beetlebug.org/ztk/"
-  version "1.0.0-beta.10"
+  version "1.0.0-beta.11"
   license "BSD-2-Clause"
 
   on_macos do
     on_arm do
-      url "https://github.com/beetlebugorg/ztk/releases/download/v1.0.0-beta.10/ztk-1.0.0-beta.10-aarch64-macos.tar.gz"
-      sha256 "58ba32f30d598a37e38f1f363cf766ace30632d0fe2f6a76e62ca188a90dad49"
+      url "https://github.com/beetlebugorg/ztk/releases/download/v1.0.0-beta.11/ztk-1.0.0-beta.11-aarch64-macos.tar.gz"
+      sha256 "729c1e32c90a6d8863fd48a0d6f1aa0f79fb7968679ced0ac4192a1da7ebbd1c"
     end
     on_intel do
-      url "https://github.com/beetlebugorg/ztk/releases/download/v1.0.0-beta.10/ztk-1.0.0-beta.10-x86_64-macos.tar.gz"
-      sha256 "fdb2a8b3cb3bd31601489b1b517508694e826a0d040e9070f219e532db229d7f"
+      url "https://github.com/beetlebugorg/ztk/releases/download/v1.0.0-beta.11/ztk-1.0.0-beta.11-x86_64-macos.tar.gz"
+      sha256 "102a092fa55977dd39a5e9fb98ad45891c5f0914adf61b6636c2459ed865f5c2"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/beetlebugorg/ztk/releases/download/v1.0.0-beta.10/ztk-1.0.0-beta.10-aarch64-linux-musl.tar.gz"
-      sha256 "639eb738e77b6695893cd710eab3c50f36df7f7b637c282559c9a2163323a732"
+      url "https://github.com/beetlebugorg/ztk/releases/download/v1.0.0-beta.11/ztk-1.0.0-beta.11-aarch64-linux-musl.tar.gz"
+      sha256 "51486e0571428f8811f8ed19d9b1aa566df3b73c2418a1e3e990554d98d3c088"
     end
     on_intel do
-      url "https://github.com/beetlebugorg/ztk/releases/download/v1.0.0-beta.10/ztk-1.0.0-beta.10-x86_64-linux-musl.tar.gz"
-      sha256 "06922bae1805ea0e0b83c4f1298436d19f2c96b4a366234f9221a0c0b7accebb"
+      url "https://github.com/beetlebugorg/ztk/releases/download/v1.0.0-beta.11/ztk-1.0.0-beta.11-x86_64-linux-musl.tar.gz"
+      sha256 "128070cb4d66110a614c1b8cca6cc11f23f91bfc7f8080ec4dba4a49059a81a8"
     end
   end
 
   def install
     bin.install "ztk"
+    # The web build, for `ztk bundle --target web` with no --runner.
+    pkgshare.install "web" if File.directory?("web")
   end
 
   test do
