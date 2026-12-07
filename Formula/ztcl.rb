@@ -1,36 +1,36 @@
-# The ztcl formula. packaging/homebrew/tap.sh in the ztcl repository
+# The ztcl formula. packaging/homebrew/tap.tcl in the ztcl repository
 # writes this file for each release.
 class Ztcl < Formula
   desc "Experimental sandboxed Tcl interpreter written in Zig"
   homepage "https://github.com/beetlebugorg/ztcl"
-  version "1.0.0-beta.11"
+  version "1.0.0-beta.12"
   license "BSD-2-Clause"
 
   on_macos do
     on_arm do
-      url "https://github.com/beetlebugorg/ztcl/releases/download/v1.0.0-beta.11/ztcl-1.0.0-beta.11-aarch64-macos.tar.gz"
-      sha256 "4f3872fac92df54399e62b59b4e81bb05ab066d11dbf1787a969e08017e546eb"
+      url "https://github.com/beetlebugorg/ztcl/releases/download/v1.0.0-beta.12/ztcl-1.0.0-beta.12-aarch64-macos.tar.gz"
+      sha256 "06f1f1e05a92111a1146fdf2ac492fa275409e5ce7b181f317a7922bf8362c4f"
     end
     on_intel do
-      url "https://github.com/beetlebugorg/ztcl/releases/download/v1.0.0-beta.11/ztcl-1.0.0-beta.11-x86_64-macos.tar.gz"
-      sha256 "e3869e165e87ea2c060dc986e295332cb032f32c18a79937e6df93da8a974b8a"
+      url "https://github.com/beetlebugorg/ztcl/releases/download/v1.0.0-beta.12/ztcl-1.0.0-beta.12-x86_64-macos.tar.gz"
+      sha256 "584b7d1c40ee8e29d21f4f2db32b3aea4b9ab892d32354ee68607586e622ba19"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/beetlebugorg/ztcl/releases/download/v1.0.0-beta.11/ztcl-1.0.0-beta.11-aarch64-linux-musl.tar.gz"
-      sha256 "0606ddd4c9d080873e7932ef07a204bfd28536c9a023b8a6cbb0e5b62c1b6cfe"
+      url "https://github.com/beetlebugorg/ztcl/releases/download/v1.0.0-beta.12/ztcl-1.0.0-beta.12-aarch64-linux-musl.tar.gz"
+      sha256 "bcf970444eb94adb9919d384e26b43dc27aa3e15309f994cc382ff549bbf4264"
     end
     on_intel do
-      url "https://github.com/beetlebugorg/ztcl/releases/download/v1.0.0-beta.11/ztcl-1.0.0-beta.11-x86_64-linux-musl.tar.gz"
-      sha256 "876c6c22a85e56e15dbfa35eaa54cef3d712c0cdcbb73a761b7a7ebeb8546941"
+      url "https://github.com/beetlebugorg/ztcl/releases/download/v1.0.0-beta.12/ztcl-1.0.0-beta.12-x86_64-linux-musl.tar.gz"
+      sha256 "58f6da33a57af9a16a0df4ad3f256b86c7b58db0a8cd3140e3ccfe33f94093e6"
     end
   end
 
   def install
     bin.install "ztcl"
-    # The runtime of ztcl compile --wasm: the runner reads ../lib.
+    # The runtime of ztcl compile --wasm: the `ztcl` program reads ../lib.
     lib.install "ztcl-aot.wasm"
   end
 
