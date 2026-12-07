@@ -3,28 +3,28 @@
 class FlightManual < Formula
   desc "Docs site and PDF book from a folder of Markdown files"
   homepage "https://beetlebug.org/flight-manual/"
-  version "1.0.0-alpha.3"
+  version "1.0.0-alpha.5"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/beetlebugorg/flight-manual/releases/download/v1.0.0-alpha.3/flight-manual-1.0.0-alpha.3-aarch64-macos.tar.gz"
-      sha256 "bf3a0331318a8e556b6ce3fd3a281364d3cc721676607a74eee3963074b61c3e"
+      url "https://github.com/beetlebugorg/flight-manual/releases/download/v1.0.0-alpha.5/flight-manual-1.0.0-alpha.5-aarch64-macos.tar.gz"
+      sha256 "2f77f9f102a40583e9ab0c209b1560ec69e6f5eaa3043ed1a13ca26881e1d1da"
     end
     on_intel do
-      url "https://github.com/beetlebugorg/flight-manual/releases/download/v1.0.0-alpha.3/flight-manual-1.0.0-alpha.3-x86_64-macos.tar.gz"
-      sha256 "24dcda3258bc3c82af87e1f06cded7ac5d6ee5e6d57e56e932a1da71f3347eae"
+      url "https://github.com/beetlebugorg/flight-manual/releases/download/v1.0.0-alpha.5/flight-manual-1.0.0-alpha.5-x86_64-macos.tar.gz"
+      sha256 "725b751d75c52dc65fa82752642636e547bb67ab24a7216830f6cf505c379590"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/beetlebugorg/flight-manual/releases/download/v1.0.0-alpha.3/flight-manual-1.0.0-alpha.3-aarch64-linux.tar.gz"
-      sha256 "5b0890d47275dc43dd6f7eeb5a0f3e85fec5f001dacdb045bd6d23cbd644bf68"
+      url "https://github.com/beetlebugorg/flight-manual/releases/download/v1.0.0-alpha.5/flight-manual-1.0.0-alpha.5-aarch64-linux.tar.gz"
+      sha256 "a16c798f029c7afd9e2a82f2bd5d302222ecee66d9220321aa1e88cd058d099f"
     end
     on_intel do
-      url "https://github.com/beetlebugorg/flight-manual/releases/download/v1.0.0-alpha.3/flight-manual-1.0.0-alpha.3-x86_64-linux.tar.gz"
-      sha256 "7ea542106681170bc5a633e440aeed6f46e036b72496aa889f27d7e4e81c4426"
+      url "https://github.com/beetlebugorg/flight-manual/releases/download/v1.0.0-alpha.5/flight-manual-1.0.0-alpha.5-x86_64-linux.tar.gz"
+      sha256 "f4889c10ca80af1f523f393d1faca9386588e4ac95e722757e2928bd80808b7a"
     end
   end
 
