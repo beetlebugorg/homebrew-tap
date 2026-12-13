@@ -9,22 +9,22 @@ class Ztk < Formula
   on_macos do
     on_arm do
       url "https://github.com/beetlebugorg/ztk/releases/download/v1.0.0-beta.19/ztk-1.0.0-beta.19-aarch64-macos.tar.gz"
-      sha256 "31e63d72b9cba431cb13a746a7c17b732d0eead054d258f17755240cc4ed33bb"
+      sha256 "9cd634e156dbaf0729485f654fb4ca18cb8294ef7e9130857716cbc0a9b2ea10"
     end
     on_intel do
       url "https://github.com/beetlebugorg/ztk/releases/download/v1.0.0-beta.19/ztk-1.0.0-beta.19-x86_64-macos.tar.gz"
-      sha256 "53655009fcdcebc51bd3a6b19ae6d3c771b91e35f122eed4c4fced16cc974192"
+      sha256 "cf8cbb89a6e7d19480b9998d53c96c7cd7adb8d57d43aebb1995c79d559c3bc6"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/beetlebugorg/ztk/releases/download/v1.0.0-beta.19/ztk-1.0.0-beta.19-aarch64-linux-musl.tar.gz"
-      sha256 "2ed4eb0c181aa9f66746eb3e1a90d2864510d11d3b933ca7d4983a1b3e7b46d2"
+      sha256 "2ddcb1f4aa4dda5c8b788ea0a30cc55dd00176769c764cc9c64419ab8d3d9138"
     end
     on_intel do
       url "https://github.com/beetlebugorg/ztk/releases/download/v1.0.0-beta.19/ztk-1.0.0-beta.19-x86_64-linux-musl.tar.gz"
-      sha256 "2cbb5dc2b53163a93eb8c11c3e2ce5a2b5f80a01e47f217b99ee1daef025f1be"
+      sha256 "1fb93d700ea0c9008aecd393ab77258cdeed635e6a82a5daaf961f9cd1f3ad3e"
     end
   end
 
