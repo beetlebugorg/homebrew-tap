@@ -3,28 +3,28 @@
 class Ztk < Formula
   desc "GUI toolkit AI can see: Tk rebuilt in Zig"
   homepage "https://beetlebug.org/ztk/"
-  version "1.0.0-beta.23"
+  version "1.0.0-beta.25"
   license "BSD-2-Clause"
 
   on_macos do
     on_arm do
-      url "https://github.com/beetlebugorg/ztk/releases/download/v1.0.0-beta.23/ztk-1.0.0-beta.23-aarch64-macos.tar.gz"
-      sha256 "18a1b958d3b122f10140e3e8d8487b49465a4f4a84979054ce007b6047796dda"
+      url "https://github.com/beetlebugorg/ztk/releases/download/v1.0.0-beta.25/ztk-1.0.0-beta.25-aarch64-macos.tar.gz"
+      sha256 "1b4beb7949102556de79f341706a5e188d5040f89004eb7c8f932d3b7c134f9e"
     end
     on_intel do
-      url "https://github.com/beetlebugorg/ztk/releases/download/v1.0.0-beta.23/ztk-1.0.0-beta.23-x86_64-macos.tar.gz"
-      sha256 "f0666c1fae54bf68d24ea51e51bf3f52e43d545ef5aafafc9f4616036e843d58"
+      url "https://github.com/beetlebugorg/ztk/releases/download/v1.0.0-beta.25/ztk-1.0.0-beta.25-x86_64-macos.tar.gz"
+      sha256 "6608f7eebfff4e8f58ea25633c9ada363ecd1389e06cf46c368f06117f21a09a"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/beetlebugorg/ztk/releases/download/v1.0.0-beta.23/ztk-1.0.0-beta.23-aarch64-linux-musl.tar.gz"
-      sha256 "d178b63a662c37f24d0956db96e2a08d9564fbd7ccbeec42d94cc5f0c9242f32"
+      url "https://github.com/beetlebugorg/ztk/releases/download/v1.0.0-beta.25/ztk-1.0.0-beta.25-aarch64-linux-musl.tar.gz"
+      sha256 "d3106ea9c937dd40b94762d5d588037ccec1e378125f5f0c96927889f418b0dc"
     end
     on_intel do
-      url "https://github.com/beetlebugorg/ztk/releases/download/v1.0.0-beta.23/ztk-1.0.0-beta.23-x86_64-linux-musl.tar.gz"
-      sha256 "df7ee0e20283df081472b7c882009fc87c8ea7ed186b27684fc73138606fd73f"
+      url "https://github.com/beetlebugorg/ztk/releases/download/v1.0.0-beta.25/ztk-1.0.0-beta.25-x86_64-linux-musl.tar.gz"
+      sha256 "ea7055d4e7ab8eb01457c3a86eee0996a199a4638f8f381c613b10adc01bdf77"
     end
   end
 
