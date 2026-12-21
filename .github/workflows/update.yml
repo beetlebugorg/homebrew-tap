@@ -1,0 +1,70 @@
+name: update
+
+# Updates Formula/ztk.rb or Formula/ztcl.rb for a release. The owner starts
+# it by hand, after the owner has signed the release (tools/release-sign.tcl
+# in ztk and in ztcl):
+#
+#   gh workflow run update.yml -R beetlebugorg/homebrew-tap -f repo=ztk -f tag=v1.0.0-beta.27
+#
+# The workflow downloads SHA256SUMS, SHA256SUMS.sig, and the four archives
+# that the formula names, checks the signature against keys/release.pub and
+# each archive against SHA256SUMS (scripts/verify-release.sh), and writes the
+# formula (scripts/write-formula.sh). A bad signature or a changed file
+# stops it. It has no secret: the commit uses the GITHUB_TOKEN of this
+# repository.
+on:
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: "The repository of the release"
+        type: choice
+        options:
+          - ztk
+          - ztcl
+        required: true
+      tag:
+        description: "The tag of the release, for example v1.0.0-beta.27"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Update the formula
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Download and check the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ inputs.repo }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -eu
+          case "$TAG" in
+            v[0-9]*.[0-9]*.[0-9]*) ;;
+            *) echo "::error::the tag $TAG is not a version tag"; exit 1 ;;
+          esac
+          case "$TAG" in *[!0-9A-Za-z.-]* | *..*) echo "::error::the tag $TAG has a bad character"; exit 1 ;; esac
+          v="${TAG#v}"
+          set -- "$REPO-$v-aarch64-macos.tar.gz" "$REPO-$v-x86_64-macos.tar.gz" "$REPO-$v-aarch64-linux-musl.tar.gz" "$REPO-$v-x86_64-linux-musl.tar.gz"
+          mkdir release
+          gh release download "$TAG" -R "beetlebugorg/$REPO" -D release -p SHA256SUMS -p SHA256SUMS.sig -p "$1" -p "$2" -p "$3" -p "$4"
+          sh scripts/verify-release.sh release "$@"
+          sh scripts/write-formula.sh "$REPO" "$v" release
+      - name: Commit the formula
+        env:
+          REPO: ${{ inputs.repo }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "Formula/$REPO.rb"
+          git diff --cached --quiet || git commit -m "$REPO ${TAG#v}"
+          git push
