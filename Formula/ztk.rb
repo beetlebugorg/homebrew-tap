@@ -1,30 +1,30 @@
-# The ztk formula. packaging/homebrew/tap.sh in the ztk repository
-# writes this file for each release.
+# The ztk formula. scripts/write-formula.sh in this tap writes this file
+# for each release, from templates/ztk.rb.in.
 class Ztk < Formula
   desc "GUI toolkit AI can see: Tk rebuilt in Zig"
   homepage "https://beetlebug.org/ztk/"
-  version "1.0.0-beta.26"
+  version "1.0.0-beta.28"
   license "BSD-2-Clause"
 
   on_macos do
     on_arm do
-      url "https://github.com/beetlebugorg/ztk/releases/download/v1.0.0-beta.26/ztk-1.0.0-beta.26-aarch64-macos.tar.gz"
-      sha256 "f0bc3b839f586957575d523a5b94010429ea57ceb8285a48bbc62cafa562062e"
+      url "https://github.com/beetlebugorg/ztk/releases/download/v1.0.0-beta.28/ztk-1.0.0-beta.28-aarch64-macos.tar.gz"
+      sha256 "58ad0c3dc6e2e09757baa927d90862899f43945e6e4cc8ca05f26c1d02284dd4"
     end
     on_intel do
-      url "https://github.com/beetlebugorg/ztk/releases/download/v1.0.0-beta.26/ztk-1.0.0-beta.26-x86_64-macos.tar.gz"
-      sha256 "f68aefbac186ba791eaa1e3fac4c014f7a236d9b512ea434771d072a438a3dd5"
+      url "https://github.com/beetlebugorg/ztk/releases/download/v1.0.0-beta.28/ztk-1.0.0-beta.28-x86_64-macos.tar.gz"
+      sha256 "b9a739621d8f625d1e53d071692ce24a5302d658739ae6cecc62eeb025ed5b89"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/beetlebugorg/ztk/releases/download/v1.0.0-beta.26/ztk-1.0.0-beta.26-aarch64-linux-musl.tar.gz"
-      sha256 "d16611f3f47da291cd693f31562f82c36d53c12174454b27123a14bdebbb7b65"
+      url "https://github.com/beetlebugorg/ztk/releases/download/v1.0.0-beta.28/ztk-1.0.0-beta.28-aarch64-linux-musl.tar.gz"
+      sha256 "d5317084e0f48617524c095b3a52e402f3c2bef6c4deef6163b3a515911a1790"
     end
     on_intel do
-      url "https://github.com/beetlebugorg/ztk/releases/download/v1.0.0-beta.26/ztk-1.0.0-beta.26-x86_64-linux-musl.tar.gz"
-      sha256 "578df8d26e9d12f786239498d97f9ed4150bfeab30e65a3a52c97bfb7e16a85e"
+      url "https://github.com/beetlebugorg/ztk/releases/download/v1.0.0-beta.28/ztk-1.0.0-beta.28-x86_64-linux-musl.tar.gz"
+      sha256 "35dcafbdb198bcb274f38118055d13f2e162963e36a52076b75e2cb6fe7774ca"
     end
   end
 
