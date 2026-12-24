@@ -1,30 +1,30 @@
-# The ztcl formula. packaging/homebrew/tap.tcl in the ztcl repository
-# writes this file for each release.
+# The ztcl formula. scripts/write-formula.sh in this tap writes this file
+# for each release, from templates/ztcl.rb.in.
 class Ztcl < Formula
   desc "Experimental sandboxed Tcl interpreter written in Zig"
   homepage "https://github.com/beetlebugorg/ztcl"
-  version "1.0.0-beta.28"
+  version "1.0.0-beta.29"
   license "BSD-2-Clause"
 
   on_macos do
     on_arm do
-      url "https://github.com/beetlebugorg/ztcl/releases/download/v1.0.0-beta.28/ztcl-1.0.0-beta.28-aarch64-macos.tar.gz"
-      sha256 "9c29991f39f2e8186f06471dcc196d04a8632e8dccab17aec2671bc929dc7d1e"
+      url "https://github.com/beetlebugorg/ztcl/releases/download/v1.0.0-beta.29/ztcl-1.0.0-beta.29-aarch64-macos.tar.gz"
+      sha256 "c8be85c9491bb157da09d571293492422fcf7131c0261079425b075d51182a01"
     end
     on_intel do
-      url "https://github.com/beetlebugorg/ztcl/releases/download/v1.0.0-beta.28/ztcl-1.0.0-beta.28-x86_64-macos.tar.gz"
-      sha256 "3866c25f7ed67ed108e29659d9d6fa805b3655e0d2a612ac800a33dd9a017a14"
+      url "https://github.com/beetlebugorg/ztcl/releases/download/v1.0.0-beta.29/ztcl-1.0.0-beta.29-x86_64-macos.tar.gz"
+      sha256 "5435d11e5616bd60eb44f003ff97cfa8a78cae3f1ec89c205510c4e4b6d004a6"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/beetlebugorg/ztcl/releases/download/v1.0.0-beta.28/ztcl-1.0.0-beta.28-aarch64-linux-musl.tar.gz"
-      sha256 "34b28fc1d2a81a2ce99a3d2bf33f4a54a91875a70fc030c32a3e43f8b9129dd7"
+      url "https://github.com/beetlebugorg/ztcl/releases/download/v1.0.0-beta.29/ztcl-1.0.0-beta.29-aarch64-linux-musl.tar.gz"
+      sha256 "f26395369858936b752cd053e15ed7d0972a59711bbd70d281ffac4ea55b08b3"
     end
     on_intel do
-      url "https://github.com/beetlebugorg/ztcl/releases/download/v1.0.0-beta.28/ztcl-1.0.0-beta.28-x86_64-linux-musl.tar.gz"
-      sha256 "b53ad539f67df4cffb56291da4b9bd32745593b1a28a17ea4ff58831340a7c40"
+      url "https://github.com/beetlebugorg/ztcl/releases/download/v1.0.0-beta.29/ztcl-1.0.0-beta.29-x86_64-linux-musl.tar.gz"
+      sha256 "e7b42bcb308fb3499bd79164c3f3a011cee84cc8cfeb9c11e674dc27928bcba5"
     end
   end
 
