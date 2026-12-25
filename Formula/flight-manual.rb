@@ -3,28 +3,28 @@
 class FlightManual < Formula
   desc "Docs site and PDF book from a folder of Markdown files"
   homepage "https://beetlebug.org/flight-manual/"
-  version "1.0.0-alpha.11"
+  version "1.0.0-alpha.12"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/beetlebugorg/flight-manual/releases/download/v1.0.0-alpha.11/flight-manual-1.0.0-alpha.11-aarch64-macos.tar.gz"
-      sha256 "54c0515c31eb43d023a7c9372493b83dbd59df2c3834cb5097f7802eb3269fce"
+      url "https://github.com/beetlebugorg/flight-manual/releases/download/v1.0.0-alpha.12/flight-manual-1.0.0-alpha.12-aarch64-macos.tar.gz"
+      sha256 "4f42c06d7b4d35506d94bc0bbee86bc7d3316cff7418051c9065d332ffdaa86e"
     end
     on_intel do
-      url "https://github.com/beetlebugorg/flight-manual/releases/download/v1.0.0-alpha.11/flight-manual-1.0.0-alpha.11-x86_64-macos.tar.gz"
-      sha256 "3ce70e52dae06dee1e0bac8bbc412d8638ceff3c7c263ff00e87800845d650fa"
+      url "https://github.com/beetlebugorg/flight-manual/releases/download/v1.0.0-alpha.12/flight-manual-1.0.0-alpha.12-x86_64-macos.tar.gz"
+      sha256 "df520557bf4663919f112a2a6909af22d426c81c032f4c009636610f1fd6a962"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/beetlebugorg/flight-manual/releases/download/v1.0.0-alpha.11/flight-manual-1.0.0-alpha.11-aarch64-linux.tar.gz"
-      sha256 "2b7aba3d011a4187175617e6b1c714bfa2aca6e518943c25a20a40609f81f553"
+      url "https://github.com/beetlebugorg/flight-manual/releases/download/v1.0.0-alpha.12/flight-manual-1.0.0-alpha.12-aarch64-linux.tar.gz"
+      sha256 "fc161e4cb9939a53ef4553dbebb303907a9341500360a2700593b5b6637081a6"
     end
     on_intel do
-      url "https://github.com/beetlebugorg/flight-manual/releases/download/v1.0.0-alpha.11/flight-manual-1.0.0-alpha.11-x86_64-linux.tar.gz"
-      sha256 "b541d7bc3bc1f12c0eb6f67ee93944bd90c4dc2164858ae443245e747f69520e"
+      url "https://github.com/beetlebugorg/flight-manual/releases/download/v1.0.0-alpha.12/flight-manual-1.0.0-alpha.12-x86_64-linux.tar.gz"
+      sha256 "0cdd3100e1b8c52e6b6dcbf48242710dbe0faa054d00d678d28fc92fa782765a"
     end
   end
 
