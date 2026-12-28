@@ -11,7 +11,7 @@ name: update
 # each archive against SHA256SUMS (scripts/verify-release.sh), and writes the
 # formula (scripts/write-formula.sh). A bad signature or a changed file
 # stops it. It has no secret: the commit uses the GITHUB_TOKEN of this
-# repository.
+# repository, through the contents API, so GitHub signs it.
 on:
   workflow_dispatch:
     inputs:
@@ -59,12 +59,19 @@ jobs:
           sh scripts/write-formula.sh "$REPO" "$v" release
       - name: Commit the formula
         env:
+          GH_TOKEN: ${{ github.token }}
           REPO: ${{ inputs.repo }}
           TAG: ${{ inputs.tag }}
         run: |
           set -eu
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "Formula/$REPO.rb"
-          git diff --cached --quiet || git commit -m "$REPO ${TAG#v}"
-          git push
+          # The commit goes through the contents API of GitHub, which signs
+          # it, for a main of signed commits only. A git push from here has
+          # no key to sign with.
+          f="Formula/$REPO.rb"
+          [ -z "$(git status --porcelain -- "$f")" ] && { echo "the formula is the same"; exit 0; }
+          set -- -X PUT "repos/$GITHUB_REPOSITORY/contents/$f" \
+            -f message="$REPO ${TAG#v}" -f branch=main \
+            -f content="$(base64 -w0 "$f")"
+          old=$(git rev-parse -q --verify "HEAD:$f" || true)
+          [ -n "$old" ] && set -- "$@" -f sha="$old"
+          gh api "$@" --jq '.commit.sha'
