@@ -68,10 +68,20 @@ jobs:
           # it, for a main of signed commits only. A git push from here has
           # no key to sign with.
           f="Formula/$REPO.rb"
-          [ -z "$(git status --porcelain -- "$f")" ] && { echo "the formula is the same"; exit 0; }
-          set -- -X PUT "repos/$GITHUB_REPOSITORY/contents/$f" \
-            -f message="$REPO ${TAG#v}" -f branch=main \
-            -f content="$(base64 -w0 "$f")"
-          old=$(git rev-parse -q --verify "HEAD:$f" || true)
-          [ -n "$old" ] && set -- "$@" -f sha="$old"
-          gh api "$@" --jq '.commit.sha'
+          # The checkout has main as it was when the run was started, also in a
+          # second try of the run, and the update of another formula can have
+          # moved main since. So each try reads the file on main right before
+          # the save, and a save that loses a race to another one tries again.
+          for try in 1 2 3; do
+            # gh writes a 404 of a new formula to stdout, so its text is no sha.
+            now=$(gh api "repos/$GITHUB_REPOSITORY/contents/$f?ref=main" --jq .sha 2>/dev/null) || now=
+            [ "$now" = "$(git hash-object "$f")" ] && { echo "the formula is the same"; exit 0; }
+            set -- -X PUT "repos/$GITHUB_REPOSITORY/contents/$f" \
+              -f message="$REPO ${TAG#v}" -f branch=main \
+              -f content="$(base64 -w0 "$f")"
+            [ -n "$now" ] && set -- "$@" -f sha="$now"
+            gh api "$@" --jq '.commit.sha' && exit 0
+            sleep 10
+          done
+          echo "::error::the formula was not saved in three tries"
+          exit 1
